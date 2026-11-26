@@ -149,7 +149,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
     </section>
 
     <section class="tile" id="mailTile">
-      <div class="label"><span>Wichtige Mails</span><span class="upd"><button class="linkbtn" id="mailExportBtn" hidden>Link für anderes Gerät</button> <button class="linkbtn" id="mailReset" hidden>Link ändern</button> <span id="mailUpd"></span></span></div>
+      <div class="label"><span>Neuste Mails</span><span class="upd"><button class="linkbtn" id="mailExportBtn" hidden>Link für anderes Gerät</button> <button class="linkbtn" id="mailReset" hidden>Link ändern</button> <span id="mailUpd"></span></span></div>
       <div id="mailList"><div class="msg">Lade Mails …</div></div>
       <div class="row" id="mailExport" hidden>
         <input class="inp" id="mailUrlOut" type="text" readonly>
@@ -210,7 +210,7 @@ var CONFIG = {
   spotifyRedirect: "",                         // leer = Adresse dieser Seite
   mailUrl: "",                                 // Link deines Mail-Scripts (leer = wird auf dem Gerät eingegeben)
   mailMax: 6,                                  // Anzahl angezeigter Mails
-  mailIgnore: "newsletter|marketing"           // Absender mit diesen Wörtern werden ausgeblendet
+  mailIgnore: ""                                 // Absender mit diesen Wörtern werden ausgeblendet
 };
 /* =========================================== */
 
@@ -654,7 +654,7 @@ function renderMail(){
       '</div><div class="msub">' + esc(m.subject || "(kein Betreff)") + '</div></div><div class="mtime">' + esc(mailWhen(m.date)) + "</div></div>";
     n++;
   }
-  el.innerHTML = html || '<div class="msg">Keine wichtigen Mails. 🎉</div>';
+  el.innerHTML = html || '<div class="msg">Keine Mails. 🎉</div>';
   var t = new Date(MAIL.at);
   $("mailUpd").textContent = MAIL.err ? "veraltet" : pad(t.getHours()) + ":" + pad(t.getMinutes());
 }
